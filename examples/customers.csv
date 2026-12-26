@@ -1,0 +1,7 @@
+id,name,email,age,city,plan
+1,Ana Souza,ana@example.com,34,Sao Paulo,pro
+2,Bruno Lima,bruno@example.com,28,Recife,free
+3,Carla Dias,carla@example.com,,Fortaleza,pro
+2,Bruno Lima,bruno@example.com,28,Recife,free
+4,Diego Reis,diego@example.com,45,Curitiba,enterprise
+5,Elena Melo,elena@example.com,31,Salvador,free

@@ -1,0 +1,9 @@
+{
+  "columns": {
+    "id": {"required": true, "type": "integer", "unique": true, "not_null": true},
+    "name": {"required": true, "not_null": true, "min_length": 2},
+    "email": {"required": true, "not_null": true, "regex": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"},
+    "age": {"type": "integer", "min": 0, "max": 120},
+    "plan": {"allowed": ["free", "pro", "enterprise"]}
+  }
+}
