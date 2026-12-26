@@ -1,0 +1,31 @@
+$ csvforge profile examples/customers.csv
+Rows: 6
+Columns: 6
+Duplicate rows: 1
+Empty rows: 0
+
+- id: type=integer missing=0 (0.0%) unique=5 min=1 max=5 mean=2.833333 median=2.5
+  top: '2' x2, '1' x1, '3' x1
+- name: type=string missing=0 (0.0%) unique=5
+  top: 'Bruno Lima' x2, 'Ana Souza' x1, 'Carla Dias' x1
+- email: type=string missing=0 (0.0%) unique=5
+  top: 'bruno@example.com' x2, 'ana@example.com' x1, 'carla@example.com' x1
+- age: type=integer missing=1 (16.67%) unique=4 min=28 max=45 mean=33.2 median=31
+  top: '28' x2, '34' x1, '45' x1
+- city: type=string missing=0 (0.0%) unique=5
+  top: 'Recife' x2, 'Sao Paulo' x1, 'Fortaleza' x1
+- plan: type=string missing=0 (0.0%) unique=3
+  top: 'free' x3, 'pro' x2, 'enterprise' x1
+[exit 0]
+
+$ csvforge validate examples/customers.csv --schema examples/schema.json
+valid: False
+errors: 1
+rows checked: 6
+row 5 column id [unique]: duplicate value (first seen at row 3) (value='2')
+[exit 1]
+
+$ csvforge dedupe examples/customers.csv --keys id --output /tmp/customers-deduped.csv
+deduped: removed 1 row(s); wrote 5 row(s) to /tmp/customers-deduped.csv
+[exit 0]
+
