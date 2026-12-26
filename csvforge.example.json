@@ -1,0 +1,6 @@
+{
+  "columns": {
+    "id": {"required": true, "type": "integer", "unique": true, "not_null": true},
+    "email": {"required": true, "regex": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"}
+  }
+}
